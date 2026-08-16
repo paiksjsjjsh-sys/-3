@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Flood Defender</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- =========================
+             START SCREEN
+        ========================== -->
+
+        <div class="start-screen"
+             id="start-screen">
+
+            <div class="water-icon">
+                🌊
+            </div>
+
+            <h1>
+                FLOOD DEFENDER
+            </h1>
+
+            <h2>
+                ภารกิจพิชิตน้ำท่วม
+            </h2>
+
+            <p>
+                ตอบคำถามให้ครบ 30 ข้อ
+                เรื่อง "ระบบแจ้งเตือนน้ำท่วม อัจฉริยะ"
+            </p>
+
+            <div class="game-info">
+
+                <span>
+                    🎯 30 ข้อ
+                </span>
+
+                <span>
+                    ⭐ 100 คะแนน/ข้อ
+                </span>
+
+                <span>
+                    ❤️ 3 ชีวิต
+                </span>
+
+            </div>
+
+            <button
+                id="start-button"
+                onclick="startGame()">
+
+                ▶ START GAME
+
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             QUIZ SCREEN
+        ========================== -->
+
+        <div class="quiz-screen"
+             id="quiz-screen">
+
+            <!-- TOP BAR -->
+
+            <div class="top-bar">
+
+                <div class="level">
+
+                    🌊 LEVEL
+
+                    <span id="question-number">
+                        1
+                    </span>
+
+                    /30
+
+                </div>
+
+
+                <div class="score">
+
+                    ⭐
+
+                    <span id="score">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="lives"
+                     id="lives">
+
+                    ❤️ ❤️ ❤️
+
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-container">
+
+                <div
+                    class="progress-bar"
+                    id="progress-bar">
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION -->
+
+            <div class="question-box">
+
+                <div class="question-icon">
+                    🚨
+                </div>
+
+                <h2 id="question">
+                    คำถาม
+                </h2>
+
+            </div>
+
+
+            <!-- ANSWERS -->
+
+            <div
+                class="answers"
+                id="answers">
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             RESULT POPUP
+        ========================== -->
+
+        <div class="result-overlay"
+             id="result-overlay">
+
+            <div class="result-box"
+                 id="result-box">
+
+                <div
+                    class="result-icon"
+                    id="result-icon">
+                    🎉
+                </div>
+
+
+                <h2 id="result-title">
+                    CORRECT!
+                </h2>
+
+
+                <div
+                    class="result-points"
+                    id="result-points">
+
+                    +100 ⭐
+
+                </div>
+
+
+                <p id="result-message">
+                    ตอบถูกต้อง!
+                </p>
+
+
+                <!-- เฉลย -->
+
+                <div
+                    class="explanation"
+                    id="explanation">
+
+                </div>
+
+
+                <button
+                    id="next-button"
+                    onclick="nextQuestion()">
+
+                    OK → ข้อต่อไป
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             END SCREEN
+        ========================== -->
+
+        <div class="end-screen"
+             id="end-screen">
+
+            <div class="water-icon">
+                🏆
+            </div>
+
+            <h1>
+                MISSION COMPLETE!
+            </h1>
+
+            <h2>
+                ภารกิจเสร็จสิ้น
+            </h2>
+
+
+            <div class="final-score">
+
+                ⭐
+
+                <span id="final-score">
+                    0
+                </span>
+
+                คะแนน
+
+            </div>
+
+
+            <div class="result-rank"
+                 id="result-rank">
+
+                🏆 RANK
+
+            </div>
+
+
+            <button
+                onclick="showAnswers()">
+
+                📖 ดูเฉลยทั้งหมด
+
+            </button>
+
+
+            <button
+                onclick="location.reload()">
+
+                🔄 PLAY AGAIN
+
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             ANSWER SUMMARY
+        ========================== -->
+
+        <div class="answer-summary"
+             id="answer-summary">
+
+            <h1>
+                📖 รวมเฉลย
+            </h1>
+
+            <p>
+                สรุปคำตอบทั้งหมดจากเกม
+            </p>
+
+
+            <div
+                id="answer-list"
+                class="answer-list">
+            </div>
+
+
+            <button
+                onclick="location.reload()">
+
+                🔄 เล่นใหม่
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

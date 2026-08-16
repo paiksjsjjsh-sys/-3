@@ -1,0 +1,2565 @@
+/* =========================================================
+   FLOOD DEFENDER
+   STYLE.CSS
+   เวอร์ชันแก้ไขให้ตรงกับ index.html ปัจจุบัน
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    font-family:
+        "Segoe UI",
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(0, 190, 255, 0.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #031522 0%,
+            #063653 55%,
+            #02131f 100%
+        );
+}
+
+
+/* =========================================================
+   พื้นหลัง
+========================================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    width: 500px;
+    height: 500px;
+
+    top: -220px;
+    left: -180px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 210, 255, 0.16),
+            transparent 70%
+        );
+
+    pointer-events: none;
+
+    animation:
+        floatingLight 8s ease-in-out infinite;
+
+    z-index: 0;
+}
+
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 600px;
+    height: 600px;
+
+    right: -250px;
+    bottom: -300px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 120, 255, 0.14),
+            transparent 70%
+        );
+
+    pointer-events: none;
+
+    animation:
+        floatingLight2 10s ease-in-out infinite;
+
+    z-index: 0;
+}
+
+
+/* =========================================================
+   GAME CONTAINER
+========================================================= */
+
+.game-container {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   START SCREEN
+========================================================= */
+
+.start-screen {
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+    animation:
+        pageEnter 0.9s ease;
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.water-icon {
+    font-size: 75px;
+
+    margin-bottom: 15px;
+
+    filter:
+        drop-shadow(
+            0 0 15px rgba(0, 210, 255, 0.6)
+        );
+
+    animation:
+        waterFloat 3s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.start-screen h1 {
+    font-size:
+        clamp(48px, 8vw, 90px);
+
+    line-height: 0.95;
+
+    letter-spacing: 5px;
+
+    font-weight: 900;
+
+    margin-bottom: 20px;
+
+    color: transparent;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #6eeeff,
+            #ffffff,
+            #7ceeff,
+            #ffffff
+        );
+
+    background-size: 250% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    animation:
+        titleShine 4s linear infinite;
+}
+
+
+.start-screen h2 {
+    font-size:
+        clamp(24px, 4vw, 38px);
+
+    margin-bottom: 15px;
+
+    color: #bdefff;
+
+    text-shadow:
+        0 0 15px rgba(0, 210, 255, 0.35);
+}
+
+
+.start-screen p {
+    max-width: 700px;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    color: #b9dce9;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   GAME INFO
+========================================================= */
+
+.game-info {
+    display: flex;
+
+    justify-content: center;
+    align-items: stretch;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 35px;
+}
+
+
+.game-info span {
+    min-width: 155px;
+
+    padding: 15px 22px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(5, 52, 78, 0.75);
+
+    border:
+        1px solid rgba(91, 224, 255, 0.35);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.2),
+        inset 0 0 20px rgba(0, 210, 255, 0.04);
+
+    backdrop-filter: blur(10px);
+
+    font-size: 17px;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.game-info span:hover {
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(100, 230, 255, 0.8);
+
+    box-shadow:
+        0 10px 30px rgba(0, 190, 255, 0.2);
+}
+
+
+/* =========================================================
+   START BUTTON
+========================================================= */
+
+#start-button,
+#next-button,
+.end-screen button,
+.answer-summary button {
+    position: relative;
+
+    border: none;
+
+    border-radius: 50px;
+
+    padding: 16px 35px;
+
+    min-width: 190px;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #007cff,
+            #00d9ff
+        );
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px rgba(0, 190, 255, 0.3);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+#start-button::before,
+#next-button::before,
+.end-screen button::before,
+.answer-summary button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 80%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.45),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.6s ease;
+}
+
+
+#start-button:hover::before,
+#next-button:hover::before,
+.end-screen button:hover::before,
+.answer-summary button:hover::before {
+    left: 140%;
+}
+
+
+#start-button:hover,
+#next-button:hover,
+.end-screen button:hover,
+.answer-summary button:hover {
+    transform:
+        translateY(-4px)
+        scale(1.04);
+
+    box-shadow:
+        0 12px 35px rgba(0, 210, 255, 0.5);
+}
+
+
+#start-button:active,
+#next-button:active,
+.end-screen button:active,
+.answer-summary button:active {
+    transform:
+        scale(0.96);
+}
+
+
+/* =========================================================
+   QUIZ SCREEN
+========================================================= */
+
+.quiz-screen {
+    display: none;
+
+    width: min(1100px, 94%);
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding:
+        30px
+        0
+        70px;
+
+    animation:
+        pageEnter 0.6s ease;
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.top-bar {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 16px 22px;
+
+    margin-bottom: 18px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(3, 34, 54, 0.82);
+
+    border:
+        1px solid rgba(75, 214, 255, 0.28);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.22);
+
+    backdrop-filter: blur(12px);
+}
+
+
+.level,
+.score,
+.lives {
+    font-size: 18px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+.level {
+    color: #bcefff;
+}
+
+
+.score {
+    color: #ffe76a;
+
+    text-shadow:
+        0 0 12px rgba(255, 230, 80, 0.35);
+}
+
+
+.lives {
+    color: #ff7180;
+
+    letter-spacing: 2px;
+
+    filter:
+        drop-shadow(
+            0 0 5px rgba(255, 70, 80, 0.35)
+        );
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-container {
+    width: 100%;
+
+    height: 14px;
+
+    margin-bottom: 25px;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    border:
+        1px solid rgba(100, 220, 255, 0.15);
+}
+
+
+.progress-bar {
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #007cff,
+            #00d9ff,
+            #8af5ff
+        );
+
+    box-shadow:
+        0 0 15px rgba(0, 210, 255, 0.7);
+
+    transition:
+        width 0.6s ease;
+}
+
+
+/* =========================================================
+   QUESTION BOX
+========================================================= */
+
+.question-box {
+    position: relative;
+
+    padding: 35px;
+
+    margin-bottom: 25px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(5, 59, 87, 0.9),
+            rgba(2, 28, 45, 0.92)
+        );
+
+    border:
+        1px solid rgba(80, 220, 255, 0.35);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.25),
+        inset 0 0 35px rgba(0, 200, 255, 0.035);
+
+    animation:
+        questionEnter 0.5s ease;
+}
+
+
+.question-icon {
+    font-size: 42px;
+
+    margin-bottom: 12px;
+
+    filter:
+        drop-shadow(
+            0 0 10px rgba(255, 80, 80, 0.45)
+        );
+}
+
+
+#question {
+    font-size:
+        clamp(21px, 3vw, 30px);
+
+    line-height: 1.55;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   ANSWERS
+========================================================= */
+
+.answers {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+
+.answer-button {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 85px;
+
+    padding: 20px 24px;
+
+    border-radius: 20px;
+
+    border:
+        1px solid rgba(76, 214, 255, 0.28);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(7, 67, 98, 0.85),
+            rgba(3, 34, 53, 0.92)
+        );
+
+    color: #ffffff;
+
+    text-align: left;
+
+    font-size: 17px;
+
+    line-height: 1.5;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease;
+}
+
+
+.answer-button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 90%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.13),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+}
+
+
+.answer-button:hover::before {
+    left: 140%;
+
+    transition:
+        left 0.7s ease;
+}
+
+
+.answer-button:hover {
+    transform:
+        translateY(-5px)
+        scale(1.01);
+
+    border-color:
+        rgba(83, 230, 255, 0.85);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(8, 84, 120, 0.95),
+            rgba(3, 42, 64, 0.95)
+        );
+
+    box-shadow:
+        0 12px 30px rgba(0, 190, 255, 0.2);
+}
+
+
+.answer-button:active {
+    transform:
+        scale(0.98);
+}
+
+
+.answer-button:disabled {
+    cursor: default;
+}
+
+
+/* =========================================================
+   RESULT OVERLAY
+========================================================= */
+
+.result-overlay {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(0, 8, 17, 0.82);
+
+    backdrop-filter: blur(8px);
+
+    animation:
+        fadeIn 0.3s ease;
+}
+
+
+/* =========================================================
+   RESULT BOX
+========================================================= */
+
+.result-box {
+    width: min(600px, 95%);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 40px 30px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #063956,
+            #021a2b
+        );
+
+    border:
+        1px solid rgba(80, 220, 255, 0.5);
+
+    box-shadow:
+        0 0 50px rgba(0, 190, 255, 0.25);
+
+    animation:
+        resultPop 0.45s ease;
+}
+
+
+.result-icon {
+    font-size: 70px;
+
+    margin-bottom: 10px;
+
+    animation:
+        iconPop 0.5s ease;
+}
+
+
+#result-title {
+    font-size: 42px;
+
+    margin-bottom: 10px;
+}
+
+
+.result-points {
+    font-size: 28px;
+
+    color: #ffe66b;
+
+    margin-bottom: 15px;
+}
+
+
+#result-message {
+    color: #c5efff;
+
+    font-size: 17px;
+
+    margin-bottom: 20px;
+}
+
+
+.explanation {
+    display: none;
+
+    padding: 18px;
+
+    margin-bottom: 22px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255, 180, 50, 0.07);
+
+    border:
+        1px solid rgba(255, 210, 80, 0.2);
+
+    color: #e8faff;
+
+    text-align: left;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   END SCREEN
+========================================================= */
+
+.end-screen {
+    display: none;
+
+    min-height: 100vh;
+
+    padding: 60px 20px;
+
+    text-align: center;
+
+    animation:
+        pageEnter 0.8s ease;
+}
+
+
+.end-screen h1 {
+    font-size:
+        clamp(38px, 7vw, 70px);
+
+    margin-bottom: 15px;
+
+    color: #ffffff;
+}
+
+
+.end-screen h2 {
+    color: #bdefff;
+
+    margin-bottom: 25px;
+}
+
+
+.final-score {
+    font-size: 28px;
+
+    margin: 20px 0;
+}
+
+
+#final-score {
+    font-size:
+        clamp(65px, 12vw, 110px);
+
+    font-weight: 900;
+
+    color: #ffe66b;
+
+    text-shadow:
+        0 0 25px rgba(255, 220, 70, 0.5);
+
+    animation:
+        scorePulse 2s ease-in-out infinite;
+}
+
+
+.result-rank {
+    font-size:
+        clamp(25px, 4vw, 38px);
+
+    font-weight: 800;
+
+    margin: 15px 0 30px;
+
+    color: #7ceeff;
+}
+
+
+/* =========================================================
+   END BUTTONS
+========================================================= */
+
+.end-screen button {
+    margin: 8px;
+}
+
+
+/* =========================================================
+   ANSWER SUMMARY
+========================================================= */
+
+.answer-summary {
+    display: none;
+
+    min-height: 100vh;
+
+    padding: 50px 20px 70px;
+
+    text-align: center;
+
+    animation:
+        pageEnter 0.7s ease;
+}
+
+
+.answer-summary h1 {
+    font-size:
+        clamp(35px, 6vw, 60px);
+
+    margin-bottom: 10px;
+}
+
+
+.answer-summary > p {
+    color: #b8ddea;
+
+    margin-bottom: 30px;
+}
+
+
+.answer-list {
+    width: min(900px, 95%);
+
+    margin: auto;
+
+    display: grid;
+
+    gap: 15px;
+
+    text-align: left;
+}
+
+
+.answer-item {
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255, 255, 255, 0.045);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.1);
+
+    line-height: 1.7;
+
+    animation:
+        summaryEnter 0.45s ease both;
+}
+
+
+.answer-item.correct {
+    border-left:
+        5px solid #28ff9a;
+
+    background:
+        rgba(30, 255, 150, 0.05);
+}
+
+
+.answer-item.wrong {
+    border-left:
+        5px solid #ff5265;
+
+    background:
+        rgba(255, 70, 90, 0.05);
+}
+
+
+.answer-summary button {
+    margin-top: 30px;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes pageEnter {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+@keyframes waterFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+        transform:
+            translateY(-10px)
+            rotate(2deg);
+    }
+}
+
+
+@keyframes titleShine {
+
+    0% {
+        background-position:
+            0% center;
+    }
+
+    100% {
+        background-position:
+            250% center;
+    }
+}
+
+
+@keyframes floatingLight {
+
+    0%,
+    100% {
+        transform:
+            translate(0, 0);
+    }
+
+    50% {
+        transform:
+            translate(150px, 100px);
+    }
+}
+
+
+@keyframes floatingLight2 {
+
+    0%,
+    100% {
+        transform:
+            translate(0, 0);
+    }
+
+    50% {
+        transform:
+            translate(-120px, -80px);
+    }
+}
+
+
+@keyframes questionEnter {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes resultPop {
+
+    from {
+        opacity: 0;
+
+        transform:
+            scale(0.75)
+            translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+    }
+}
+
+
+@keyframes iconPop {
+
+    0% {
+        transform:
+            scale(0)
+            rotate(-20deg);
+    }
+
+    70% {
+        transform:
+            scale(1.2)
+            rotate(5deg);
+    }
+
+    100% {
+        transform:
+            scale(1)
+            rotate(0);
+    }
+}
+
+
+@keyframes scorePulse {
+
+    0%,
+    100% {
+        transform:
+            scale(1);
+    }
+
+    50% {
+        transform:
+            scale(1.05);
+    }
+}
+
+
+@keyframes summaryEnter {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .start-screen {
+        padding:
+            40px
+            18px;
+    }
+
+
+    .start-screen h1 {
+        letter-spacing: 2px;
+    }
+
+
+    .game-info {
+        flex-direction: column;
+
+        width: min(350px, 100%);
+    }
+
+
+    .game-info span {
+        width: 100%;
+    }
+
+
+    .quiz-screen {
+        width: 94%;
+
+        padding-top: 15px;
+    }
+
+
+    .top-bar {
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        text-align: center;
+    }
+
+
+    .level,
+    .score,
+    .lives {
+        font-size: 16px;
+    }
+
+
+    .question-box {
+        padding: 25px 20px;
+    }
+
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+
+    .answer-button {
+        min-height: 75px;
+
+        font-size: 16px;
+    }
+
+
+    .result-box {
+        padding: 30px 20px;
+    }
+
+
+    #result-title {
+        font-size: 34px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL SCREEN
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .water-icon {
+        font-size: 55px;
+    }
+
+
+    .start-screen h1 {
+        font-size: 43px;
+    }
+
+
+    .start-screen h2 {
+        font-size: 24px;
+    }
+
+
+    .game-info span {
+        min-width: 0;
+    }
+}
+/* ======================================================
+   🏆 RANK EFFECT
+====================================================== */
+
+#result-rank {
+    position: relative;
+
+    display: inline-block;
+
+    margin-top: 15px;
+    padding: 15px 30px;
+
+    border-radius: 20px;
+
+    font-size: 32px;
+    font-weight: 900;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.2);
+
+    animation:
+        rankAppear 0.8s
+        cubic-bezier(.2, 1.5, .4, 1);
+
+    text-shadow:
+        0 0 15px rgba(255, 255, 255, 0.5);
+
+    box-shadow:
+        0 0 30px rgba(255, 255, 255, 0.12);
+}
+
+
+/* ======================================================
+   💎 EPIC
+====================================================== */
+
+#result-rank.rank-epic {
+
+    color: #d9b3ff;
+
+    border-color:
+        rgba(190, 100, 255, 0.7);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(120, 50, 180, 0.25),
+            rgba(30, 10, 60, 0.5)
+        );
+
+    box-shadow:
+        0 0 25px rgba(180, 80, 255, 0.45);
+
+    animation:
+        rankAppear 0.8s
+        cubic-bezier(.2, 1.5, .4, 1),
+        epicPulse 2s
+        ease-in-out infinite;
+}
+
+
+/* ======================================================
+   ⚔️ WAR GOD
+====================================================== */
+
+#result-rank.rank-war {
+
+    color: #ffb84d;
+
+    border-color:
+        rgba(255, 170, 50, 0.8);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(170, 70, 10, 0.3),
+            rgba(70, 20, 5, 0.55)
+        );
+
+    box-shadow:
+        0 0 30px rgba(255, 150, 30, 0.5);
+
+    animation:
+        rankAppear 0.8s
+        cubic-bezier(.2, 1.5, .4, 1),
+        warPulse 1.2s
+        ease-in-out infinite;
+}
+
+
+/* ======================================================
+   👑 IMMORTAL GOD
+====================================================== */
+
+#result-rank.rank-immortal {
+
+    color: #fff3a3;
+
+    border-color:
+        rgba(255, 230, 100, 0.9);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 190, 40, 0.25),
+            rgba(110, 70, 5, 0.5)
+        );
+
+    box-shadow:
+        0 0 35px rgba(255, 215, 70, 0.7),
+        0 0 80px rgba(255, 180, 30, 0.25);
+
+    animation:
+        rankAppear 0.8s
+        cubic-bezier(.2, 1.5, .4, 1),
+        immortalPulse 1.5s
+        ease-in-out infinite;
+}
+
+
+/* ======================================================
+   ✨ RANK ANIMATION
+====================================================== */
+
+@keyframes rankAppear {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(0.3)
+            rotate(-8deg);
+    }
+
+    70% {
+        opacity: 1;
+
+        transform:
+            scale(1.15)
+            rotate(2deg);
+    }
+
+    100% {
+        transform:
+            scale(1)
+            rotate(0);
+    }
+}
+
+
+/* ======================================================
+   💎 EPIC ANIMATION
+====================================================== */
+
+@keyframes epicPulse {
+
+    0%,
+    100% {
+        transform:
+            scale(1);
+
+        box-shadow:
+            0 0 25px rgba(180, 80, 255, 0.4);
+    }
+
+    50% {
+        transform:
+            scale(1.04);
+
+        box-shadow:
+            0 0 45px rgba(190, 100, 255, 0.75);
+    }
+}
+
+
+/* ======================================================
+   ⚔️ WAR GOD ANIMATION
+====================================================== */
+
+@keyframes warPulse {
+
+    0%,
+    100% {
+        transform:
+            scale(1)
+            rotate(0deg);
+    }
+
+    25% {
+        transform:
+            scale(1.05)
+            rotate(-1deg);
+    }
+
+    75% {
+        transform:
+            scale(1.05)
+            rotate(1deg);
+    }
+}
+
+
+/* ======================================================
+   👑 IMMORTAL ANIMATION
+====================================================== */
+
+@keyframes immortalPulse {
+
+    0%,
+    100% {
+        transform:
+            scale(1);
+
+        filter:
+            brightness(1);
+    }
+
+    50% {
+        transform:
+            scale(1.08);
+
+        filter:
+            brightness(1.3);
+    }
+}
+
+/* ======================================================
+   🏆 EPIC END RANK EFFECT
+====================================================== */
+
+#result-rank {
+    position: relative;
+    z-index: 5;
+
+    display: inline-block;
+
+    margin: 18px auto 30px;
+    padding: 18px 35px;
+
+    border-radius: 22px;
+
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+
+    transform-origin: center;
+
+    animation:
+        rankReveal 1s cubic-bezier(.15, 1.4, .3, 1) both;
+}
+
+
+/* ======================================================
+   💎 อีปิก
+====================================================== */
+
+#result-rank.rank-epic {
+    color: #e5c7ff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(130, 55, 190, .35),
+            rgba(40, 15, 70, .75)
+        );
+
+    border:
+        2px solid rgba(200, 120, 255, .7);
+
+    box-shadow:
+        0 0 25px rgba(190, 80, 255, .45),
+        0 0 70px rgba(150, 50, 255, .18);
+
+    animation:
+        rankReveal 1s cubic-bezier(.15, 1.4, .3, 1) both,
+        epicGlow 2s ease-in-out 1s infinite;
+}
+
+
+/* ======================================================
+   ⚔️ เทพสงคราม
+====================================================== */
+
+#result-rank.rank-war {
+    color: #ffe09a;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(190, 90, 15, .4),
+            rgba(65, 25, 5, .8)
+        );
+
+    border:
+        2px solid rgba(255, 190, 70, .8);
+
+    box-shadow:
+        0 0 30px rgba(255, 150, 30, .55),
+        0 0 80px rgba(255, 110, 20, .18);
+
+    animation:
+        rankReveal 1s cubic-bezier(.15, 1.4, .3, 1) both,
+        warGlow 1.3s ease-in-out 1s infinite;
+}
+
+
+/* ======================================================
+   👑 เทพอมฤต
+====================================================== */
+
+#result-rank.rank-immortal {
+    color: #fff4a8;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 205, 55, .42),
+            rgba(100, 60, 5, .82)
+        );
+
+    border:
+        2px solid rgba(255, 235, 120, .95);
+
+    box-shadow:
+        0 0 35px rgba(255, 220, 80, .75),
+        0 0 90px rgba(255, 180, 30, .4),
+        0 0 150px rgba(255, 170, 20, .15);
+
+    animation:
+        rankReveal 1.1s cubic-bezier(.15, 1.5, .3, 1) both,
+        immortalGlow 1.5s ease-in-out 1.1s infinite;
+}
+
+
+/* ======================================================
+   ✨ แสงวิ่งผ่านแรงค์
+====================================================== */
+
+#result-rank::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.65),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    animation:
+        rankShine 2.5s ease-in-out 1.2s infinite;
+
+    pointer-events: none;
+}
+
+
+/* ======================================================
+   💎 EPIC
+====================================================== */
+
+@keyframes epicGlow {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+
+/* ======================================================
+   ⚔️ WAR GOD
+====================================================== */
+
+@keyframes warGlow {
+    0%,
+    100% {
+        transform:
+            scale(1)
+            rotate(0deg);
+    }
+
+    25% {
+        transform:
+            scale(1.04)
+            rotate(-1deg);
+    }
+
+    75% {
+        transform:
+            scale(1.04)
+            rotate(1deg);
+    }
+}
+
+
+/* ======================================================
+   👑 IMMORTAL
+====================================================== */
+
+@keyframes immortalGlow {
+    0%,
+    100% {
+        transform: scale(1);
+
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.07);
+
+        filter: brightness(1.3);
+    }
+}
+
+
+/* ======================================================
+   🎬 RANK REVEAL
+====================================================== */
+
+@keyframes rankReveal {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(.15)
+            rotate(-12deg);
+
+        filter:
+            blur(12px);
+    }
+
+    55% {
+        opacity: 1;
+
+        transform:
+            scale(1.18)
+            rotate(3deg);
+
+        filter:
+            blur(0);
+    }
+
+    75% {
+        transform:
+            scale(.94)
+            rotate(-1deg);
+    }
+
+    100% {
+        transform:
+            scale(1)
+            rotate(0);
+    }
+}
+
+
+/* ======================================================
+   ✨ SHINE
+====================================================== */
+
+@keyframes rankShine {
+
+    0% {
+        left: -120%;
+    }
+
+    45%,
+    100% {
+        left: 140%;
+    }
+}
+
+
+/* ======================================================
+   👑 เทพอมฤต — เพิ่มแสงรอบหน้าจอ
+====================================================== */
+
+.end-screen:has(#result-rank.rank-immortal)::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 210, 70, .13),
+            transparent 55%
+        );
+
+    animation:
+        immortalScreenGlow 2s ease-in-out infinite;
+}
+
+
+@keyframes immortalScreenGlow {
+
+    0%,
+    100% {
+        opacity: .35;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* ======================================================
+   📱 MOBILE
+====================================================== */
+
+@media (max-width: 600px) {
+
+    #result-rank {
+        padding: 14px 24px;
+
+        font-size: 30px;
+    }
+}
+
+/* ======================================================
+   💥 RANK PARTICLE BURST
+====================================================== */
+
+#result-rank {
+    overflow: visible !important;
+}
+
+
+/* วงแหวนระเบิด */
+
+#result-rank::before {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    animation:
+        rankRingBurst 1.2s ease-out 0.65s;
+}
+
+
+/* ======================================================
+   💎 EPIC PARTICLES
+====================================================== */
+
+#result-rank.rank-epic::before {
+
+    border:
+        3px solid rgba(205, 130, 255, .8);
+
+    box-shadow:
+        0 -100px 0 -4px rgba(210, 140, 255, .9),
+        70px -70px 0 -5px rgba(190, 100, 255, .8),
+        100px 0 0 -4px rgba(230, 170, 255, .9),
+        70px 70px 0 -5px rgba(170, 80, 255, .8),
+        0 100px 0 -4px rgba(220, 150, 255, .9),
+        -70px 70px 0 -5px rgba(190, 100, 255, .8),
+        -100px 0 0 -4px rgba(230, 170, 255, .9),
+        -70px -70px 0 -5px rgba(170, 80, 255, .8);
+}
+
+
+/* ======================================================
+   ⚔️ WAR GOD PARTICLES
+====================================================== */
+
+#result-rank.rank-war::before {
+
+    border:
+        3px solid rgba(255, 190, 70, .9);
+
+    box-shadow:
+        0 -115px 0 -4px rgba(255, 210, 100, .95),
+        80px -80px 0 -5px rgba(255, 130, 30, .9),
+        115px 0 0 -4px rgba(255, 220, 120, .95),
+        80px 80px 0 -5px rgba(255, 130, 30, .9),
+        0 115px 0 -4px rgba(255, 210, 100, .95),
+        -80px 80px 0 -5px rgba(255, 130, 30, .9),
+        -115px 0 0 -4px rgba(255, 220, 120, .95),
+        -80px -80px 0 -5px rgba(255, 130, 30, .9);
+}
+
+
+/* ======================================================
+   👑 IMMORTAL PARTICLES
+====================================================== */
+
+#result-rank.rank-immortal::before {
+
+    border:
+        4px solid rgba(255, 235, 120, 1);
+
+    box-shadow:
+        0 -145px 0 -3px rgba(255, 245, 150, 1),
+        70px -125px 0 -4px rgba(255, 205, 50, 1),
+        125px -70px 0 -3px rgba(255, 235, 100, 1),
+        145px 0 0 -4px rgba(255, 190, 30, 1),
+        125px 70px 0 -3px rgba(255, 235, 100, 1),
+        70px 125px 0 -4px rgba(255, 205, 50, 1),
+        0 145px 0 -3px rgba(255, 245, 150, 1),
+        -70px 125px 0 -4px rgba(255, 205, 50, 1),
+        -125px 70px 0 -3px rgba(255, 235, 100, 1),
+        -145px 0 0 -4px rgba(255, 190, 30, 1),
+        -125px -70px 0 -3px rgba(255, 235, 100, 1),
+        -70px -125px 0 -4px rgba(255, 205, 50, 1);
+}
+
+
+/* ======================================================
+   💥 RING BURST
+====================================================== */
+
+@keyframes rankRingBurst {
+
+    0% {
+        width: 20px;
+        height: 20px;
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0);
+
+        border-width: 5px;
+    }
+
+    45% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+    100% {
+        width: 500px;
+        height: 500px;
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.2);
+
+        border-width: 1px;
+    }
+}
+
+
+/* ======================================================
+   👑 IMMORTAL EXTRA LIGHT
+====================================================== */
+
+#result-rank.rank-immortal {
+    isolation: isolate;
+}
+
+
+#result-rank.rank-immortal::after {
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    animation:
+        rankShine 2.5s ease-in-out 1.2s infinite,
+        immortalFlash 2s ease-in-out 1s infinite;
+}
+
+
+@keyframes immortalFlash {
+
+    0%,
+    100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.6);
+    }
+}
+
+
+/* ======================================================
+   📱 MOBILE
+====================================================== */
+
+@media (max-width: 600px) {
+
+    #result-rank.rank-immortal::before {
+
+        box-shadow:
+            0 -100px 0 -3px rgba(255, 245, 150, 1),
+            70px -70px 0 -4px rgba(255, 205, 50, 1),
+            100px 0 0 -3px rgba(255, 235, 100, 1),
+            70px 70px 0 -4px rgba(255, 205, 50, 1),
+            0 100px 0 -3px rgba(255, 245, 150, 1),
+            -70px 70px 0 -4px rgba(255, 205, 50, 1),
+            -100px 0 0 -3px rgba(255, 235, 100, 1),
+            -70px -70px 0 -4px rgba(255, 205, 50, 1);
+    }
+
+}
+
+/* ======================================================
+   🎮 ANSWER FEEDBACK SYSTEM
+====================================================== */
+
+
+/* ======================================================
+   ✅ ตอบถูก
+====================================================== */
+
+.answer-button.answer-correct {
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087f4f,
+            #19d98b
+        ) !important;
+
+    border-color:
+        #62ffc0 !important;
+
+    color:
+        white !important;
+
+    box-shadow:
+        0 0 20px rgba(30, 255, 160, .65),
+        0 0 50px rgba(30, 255, 160, .25);
+
+    animation:
+        correctAnswer
+        .55s
+        cubic-bezier(.2, 1.4, .4, 1);
+}
+
+
+/* เครื่องหมายถูก */
+
+.answer-button.answer-correct::after {
+
+    content: "✓";
+
+    position: absolute;
+
+    right: 20px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%)
+        scale(0);
+
+    font-size: 32px;
+
+    font-weight: 900;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,.8);
+
+    animation:
+        checkPop
+        .45s
+        .1s
+        forwards;
+}
+
+
+/* ======================================================
+   ❌ ตอบผิด
+====================================================== */
+
+.answer-button.answer-wrong {
+
+    background:
+        linear-gradient(
+            135deg,
+            #7e1522,
+            #ef3348
+        ) !important;
+
+    border-color:
+        #ff7380 !important;
+
+    color:
+        white !important;
+
+    box-shadow:
+        0 0 20px rgba(255, 60, 80, .65),
+        0 0 50px rgba(255, 40, 60, .25);
+
+    animation:
+        wrongAnswer
+        .55s
+        ease;
+}
+
+
+/* กากบาท */
+
+.answer-button.answer-wrong::after {
+
+    content: "✕";
+
+    position: absolute;
+
+    right: 20px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%)
+        scale(0);
+
+    font-size: 30px;
+
+    font-weight: 900;
+
+    color: white;
+
+    animation:
+        wrongPop
+        .4s
+        .05s
+        forwards;
+}
+
+
+/* ======================================================
+   ✨ เอฟเฟกต์ปุ่มถูก
+====================================================== */
+
+@keyframes correctAnswer {
+
+    0% {
+
+        transform:
+            scale(1);
+
+    }
+
+    35% {
+
+        transform:
+            scale(1.05);
+
+    }
+
+    65% {
+
+        transform:
+            scale(.98);
+
+    }
+
+    100% {
+
+        transform:
+            scale(1);
+
+    }
+}
+
+
+/* ======================================================
+   ❌ เอฟเฟกต์ปุ่มผิด
+====================================================== */
+
+@keyframes wrongAnswer {
+
+    0%,
+    100% {
+
+        transform:
+            translateX(0);
+
+    }
+
+    20% {
+
+        transform:
+            translateX(-10px);
+
+    }
+
+    40% {
+
+        transform:
+            translateX(10px);
+
+    }
+
+    60% {
+
+        transform:
+            translateX(-7px);
+
+    }
+
+    80% {
+
+        transform:
+            translateX(7px);
+
+    }
+}
+
+
+/* ======================================================
+   ✓ เครื่องหมายถูกเด้ง
+====================================================== */
+
+@keyframes checkPop {
+
+    0% {
+
+        transform:
+            translateY(-50%)
+            scale(0)
+            rotate(-30deg);
+
+    }
+
+    70% {
+
+        transform:
+            translateY(-50%)
+            scale(1.3)
+            rotate(5deg);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(-50%)
+            scale(1)
+            rotate(0);
+
+    }
+}
+
+
+/* ======================================================
+   ✕ เครื่องหมายผิดเด้ง
+====================================================== */
+
+@keyframes wrongPop {
+
+    0% {
+
+        transform:
+            translateY(-50%)
+            scale(0);
+
+    }
+
+    70% {
+
+        transform:
+            translateY(-50%)
+            scale(1.3);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(-50%)
+            scale(1);
+
+    }
+}
+
+
+/* ======================================================
+   🟢 หน้าจอกระพริบตอนตอบถูก
+====================================================== */
+
+body.correct-flash::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 999;
+
+    pointer-events: none;
+
+    background:
+        rgba(40, 255, 160, .15);
+
+    animation:
+        correctFlash
+        .5s
+        ease;
+}
+
+
+@keyframes correctFlash {
+
+    0% {
+
+        opacity: 0;
+
+    }
+
+    30% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+    }
+}
+
+
+/* ======================================================
+   🔴 หน้าจอสั่นตอนผิด
+====================================================== */
+
+body.wrong-shake {
+
+    animation:
+        screenWrong
+        .55s
+        ease;
+}
+
+
+@keyframes screenWrong {
+
+    0%,
+    100% {
+
+        transform:
+            translateX(0);
+
+    }
+
+    15% {
+
+        transform:
+            translateX(-7px);
+
+    }
+
+    30% {
+
+        transform:
+            translateX(7px);
+
+    }
+
+    45% {
+
+        transform:
+            translateX(-6px);
+
+    }
+
+    60% {
+
+        transform:
+            translateX(6px);
+
+    }
+
+    75% {
+
+        transform:
+            translateX(-3px);
+
+    }
+
+}
+
+
+/* ======================================================
+   ⭐ +100 ลอยขึ้น
+====================================================== */
+
+.floating-score {
+
+    position: fixed;
+
+    left: 50%;
+
+    top: 45%;
+
+    z-index: 2000;
+
+    pointer-events: none;
+
+    transform:
+        translate(-50%, 0)
+        scale(.5);
+
+    font-size:
+        clamp(32px, 6vw, 55px);
+
+    font-weight: 900;
+
+    color:
+        #6affc0;
+
+    text-shadow:
+        0 0 10px rgba(40,255,160,.9),
+        0 0 30px rgba(40,255,160,.6);
+
+    animation:
+        floatingScore
+        1.1s
+        cubic-bezier(.2,.8,.3,1)
+        forwards;
+}
+
+
+@keyframes floatingScore {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, 20px)
+            scale(.5);
+
+    }
+
+    20% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, 0)
+            scale(1.2);
+
+    }
+
+    45% {
+
+        transform:
+            translate(-50%, -15px)
+            scale(1);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -100px)
+            scale(.85);
+
+    }
+}
+
+
+/* ======================================================
+   ❤️ หัวใจตอนเสียชีวิต
+====================================================== */
+
+.lives {
+
+    transition:
+        transform .25s ease;
+}
+
+
+body.wrong-shake .lives {
+
+    animation:
+        heartDamage
+        .6s
+        ease;
+}
+
+
+@keyframes heartDamage {
+
+    0% {
+
+        transform:
+            scale(1);
+
+    }
+
+    35% {
+
+        transform:
+            scale(1.35);
+
+    }
+
+    55% {
+
+        transform:
+            scale(.85);
+
+    }
+
+    75% {
+
+        transform:
+            scale(1.15);
+
+    }
+
+    100% {
+
+        transform:
+            scale(1);
+
+    }
+}
+
+
+/* ======================================================
+   📱 มือถือ
+====================================================== */
+
+@media (max-width: 600px) {
+
+    .answer-button.answer-correct::after,
+    .answer-button.answer-wrong::after {
+
+        right: 12px;
+
+        font-size: 25px;
+
+    }
+
+}
